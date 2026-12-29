@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文章阅读页</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #2c2c2c;
+            --light-text: #666;
+            --line: #eee;
+            --accent: #3474e6;
+        }
+        .dark {
+            --bg: #1a1a1a;
+            --text: #e8e8e8;
+            --light-text: #aaa;
+            --line: #333;
+        }
+        * {
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Noto Serif SC", serif;
+            line-height: 1.8;
+            transition: 0.3s;
+        }
+        /* 顶部进度条 */
+        #progressBar{
+            position:fixed;
+            top:0;
+            left:0;
+            height:3px;
+            background:var(--accent);
+            width:0%;
+            z-index:999;
+        }
+        .container{
+            max-width:800px;
+            margin:0 auto;
+            padding:2rem 1rem;
+        }
+        .header-bar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:2rem;
+            flex-wrap:wrap;
+            gap:10px;
+        }
+        button{
+            padding:6px 12px;
+            border:1px solid var(--line);
+            background:transparent;
+            color:var(--text);
+            border-radius:6px;
+            cursor:pointer;
+        }
+        .article-title{
+            font-size:2rem;
+            margin-bottom:1rem;
+        }
+        .meta{
+            color:var(--light-text);
+            margin-bottom:2rem;
+            padding-bottom:1rem;
+            border-bottom:1px solid var(--line);
+        }
+        .content p{
+            margin-bottom:1.2rem;
+            font-size:18px;
+        }
+        .content h2{
+            margin:2rem 0 1rem;
+        }
+        blockquote{
+            border-left:4px solid var(--accent);
+            padding:1rem;
+            margin:1.5rem 0;
+            background:rgba(52,116,230,0.08);
+        }
+        .toc{
+            background:rgba(128,128,128,0.08);
+            padding:1rem;
+            border-radius:8px;
+            margin-bottom:2rem;
+        }
+        .toc a{
+            color:var(--accent);
+            text-decoration:none;
+            display:block;
+            margin:4px 0;
+        }
+        #backTop{
+            position:fixed;
+            bottom:20px;
+            right:20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="progressBar"></div>
+    <div class="container">
+        <div class="header-bar">
+            <div>阅读设置</div>
+            <div>
+                <button id="fontSmall">A-</button>
+                <button id="fontBig">A+</button>
+                <button id="darkBtn">深色模式</button>
+                <button id="printBtn">打印</button>
+            </div>
+        </div>
+
+        <h1 class="article-title">在信息洪流中重建深度阅读的能力</h1>
+        <div class="meta">作者：佚名 · 阅读时长：5分钟</div>
+
+        <div class="toc">
+            <h3>目录</h3>
+            <a href="#sec1">一、碎片化阅读的困境</a>
+            <a href="#sec2">二、深度阅读是什么</a>
+            <a href="#sec3">三、如何练习深度阅读</a>
+        </div>
+
+        <div class="content">
+            <p>在短视频、短资讯充斥的时代，我们每天接收海量信息，但很多人发现：很难静下心读完一篇长文。我们习惯快速滑动屏幕，获取简短结论，却慢慢失去长时间专注思考的能力。</p>
+
+            <h2 id="sec1">一、碎片化阅读的困境</h2>
+            <p>碎片化信息的特点是简短、刺激、直接给出观点。长期只看这类内容，大脑会适应低负荷的信息输入。当面对长篇、逻辑复杂的文本时，很容易分心、不耐烦。</p>
+            <blockquote>碎片化阅读可以获取资讯，但无法构建完整的知识体系。</blockquote>
+
+            <h2 id="sec2">二、深度阅读是什么</h2>
+            <p>深度阅读不只是认字，而是跟着文字推理、质疑、联想。阅读时我们需要理解论证逻辑，辨别观点，把新知识和自己已有的认知结合起来。这是一种主动思考，而不是被动接收。</p>
+
+            <h2 id="sec3">三、如何练习深度阅读</h2>
+            <p>第一，减少干扰。阅读时关掉通知，尽量在安静环境阅读。</p>
+            <p>第二，放慢速度。不必追求阅读速度，遇到关键段落停下来思考。</p>
+            <p>第三，做好笔记。简单摘抄、写下疑问，帮助巩固理解。</p>
+            <p>第四，定期复盘。读完之后，尝试用几句话复述文章核心观点。</p>
+            <p>深度阅读是一种可以训练的能力。坚持长期阅读长文本，我们就能重新拥有独立思考的力量。</p>
+        </div>
+    </div>
+    <button id="backTop">回到顶部</button>
+
+<script>
+// 阅读进度条
+const progressBar = document.getElementById('progressBar');
+window.addEventListener('scroll', ()=>{
+    const scrollTop = window.scrollY;
+    const docHeight = document.body.scrollHeight - window.innerHeight;
+    const percent = (scrollTop / docHeight)*100;
+    progressBar.style.width = percent + '%';
+})
+
+// 深色模式
+const darkBtn = document.getElementById('darkBtn');
+darkBtn.onclick = ()=>{
+    document.body.classList.toggle('dark');
+}
+
+// 字号
+let fontSize = 18;
+document.getElementById('fontBig').onclick = ()=>{
+    fontSize +=2;
+    document.querySelector('.content').style.fontSize = fontSize+'px';
+}
+document.getElementById('fontSmall').onclick = ()=>{
+    fontSize -=2;
+    document.querySelector('.content').style.fontSize = fontSize+'px';
+}
+
+// 打印
+document.getElementById('printBtn').onclick = ()=> window.print();
+
+// 回到顶部
+document.getElementById('backTop').onclick = ()=> window.scrollTo({top:0,behavior:'smooth'});
+</script>
+</body>
+</html>
+
